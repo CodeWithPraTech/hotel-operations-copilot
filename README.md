@@ -199,8 +199,11 @@ The separate emerging issue queue retains low-similarity text. A limited set of 
 3. Check **Monthly priority trend**. Each bar is the score produced at that month’s close for the following month. Switch the reporting month to compare snapshots.
 4. Under **Issues guests reported**, select **Wi-Fi**. For the May–July window, 5 of 35 classified mentions were negative Wi-Fi mentions, or **14.3%**. Its share rose by **14.3 percentage points** from February–April. The excerpts describe guests reporting charges for in-room access.
 5. Read **Recommended follow-up**. Ask reception to check the Wi-Fi terms that guests were quoted and test access in the cited rooms. Review **Signs of improvement** and the coverage note before deciding whether to visit or contact the property.
+6. Under **Hotels to contact about Wi-Fi**, compare the three peer cases. Each card shows when negative mentions appeared, when they fell, and the counts and shares for both periods. **View peer results** opens the same issue for that property. Ask the peer manager what changed and how they verified the result.
 
 The site serves a historical snapshot using static HTML, CSS and JavaScript. The browser reads exported Ridge scores, issue changes, and short review excerpts from `dist/data.js`. The dashboard’s follow-up text comes from a fixed playbook applied to the strongest qualifying increase. The two agent outputs belong to the separate offline quarterly notebook and its generated briefs. To see the **June agent example** alongside the dashboard, open notebook 03 and view [Shaftesbury at the June cutoff](https://hotel-operations-observatory-july-2017.loginwithpratikpatil.chatgpt.site/?month=2017-06&hotel=1246).
+
+Peer cases use the selected issue theme and only compare windows that end by the selected reporting month. Both three-month windows require at least 12 classified mentions and 40% text coverage. An earlier window must have at least three negative mentions of that theme. The later window must have fewer negative mentions and a drop of at least two percentage points in negative share. The dashboard keeps the strongest example per distinct peer hotel and displays up to three by largest drop. The review data show an observed change in feedback. The property manager can explain and verify any operational change.
 
 ## Run the project locally
 

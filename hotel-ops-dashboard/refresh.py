@@ -1,7 +1,6 @@
 from pathlib import Path
 import csv, gzip, json, re
 from collections import defaultdict
-from calendar import month_abbr
 
 base = Path(__file__).resolve().parent
 data = base.parent / 'data/processed/hotel_risk'
@@ -28,6 +27,15 @@ for r in scores:
     months=sorted(k[1] for k in counts if k[0]==h and k[1]<=m)
     periods=months[-3:]
     prev=months[-6:-3]
+    def denom(period):
+        return sum(int(float(v)) for x in period for k,v in counts[h,x].items() if '__' in k)
+    def coverage(period):
+        sampled = sum(float(counts[h,x]['sampled']) for x in period)
+        tagged = sum(float(counts[h,x]['tagged']) for x in period)
+        return tagged / sampled if sampled else 0
+    n,oldn=denom(periods),denom(prev)
+    comparable = (len(prev)==len(periods)==3 and min(n,oldn)>=12
+                  and min(coverage(prev),coverage(periods))>=.4)
     topics=[]
     for c in counts[h,m]:
         if not c.endswith('__negative'): continue
@@ -35,9 +43,6 @@ for r in scores:
         hit=sum(int(float(counts[h,x][c])) for x in periods)
         old=sum(int(float(counts[h,x][c])) for x in prev)
         if hit==0 and old==0: continue
-        def denom(period):
-            return sum(int(float(v)) for x in period for k,v in counts[h,x].items() if '__' in k)
-        n,oldn=denom(periods),denom(prev)
         excerpts=sorted([v for x in periods for v in ev[h,x] if v['topic']==t and v['polarity']=='negative'],key=lambda v:-float(v['similarity']))
         refs=[]; seen=set()
         for e in excerpts:
@@ -47,9 +52,9 @@ for r in scores:
             refs.append({'ref':e['review_id'],'m':e['month'],'text':text[:160]+('…' if len(text)>160 else '')})
             if len(refs)==2:break
         if not n: continue
-        topics.append(dict(t=t,n=hit,prior_n=old,total=n,p=round(100*hit/n,1),change=round(100*(hit/n-old/oldn),1) if oldn else None,refs=refs))
+        topics.append(dict(t=t,n=hit,prior_n=old,prior_total=oldn,total=n,p=round(100*hit/n,1),change=round(100*(hit/n-old/oldn),1) if oldn else None,refs=refs))
     topics.sort(key=lambda a:(-a['n'],a['t']))
-    out.append(dict(id=h,name=r['Hotel_Name'],m=m,risk=r['risk'],score=number(r,'score'),n=int(float(r['n'])),bad=int(float(r['bad'])),three=number(r,'bad_share_3m'),cov=number(r,'text_coverage'),sample=number(r,'sampled_3m'),topics=topics,unmapped=len({v['review_id'] for x in periods for v in ev[h,x] if v['topic']=='unmapped'}),urgent=sum(len(urgent[h,x]) for x in periods)))
+    out.append(dict(id=h,name=r['Hotel_Name'],m=m,risk=r['risk'],score=number(r,'score'),n=int(float(r['n'])),bad=int(float(r['bad'])),three=number(r,'bad_share_3m'),cov=number(r,'text_coverage'),sample=number(r,'sampled_3m'),topics=topics,peer_comparable=comparable,unmapped=len({v['review_id'] for x in periods for v in ev[h,x] if v['topic']=='unmapped'}),urgent=sum(len(urgent[h,x]) for x in periods)))
 assert len(set((v['id'],v['m']) for v in out))==len(out)
 dest=base/'dist'/'data.js'
 dest.write_text('window.HOTELS='+json.dumps(out,ensure_ascii=True,separators=(',',':'))+';',encoding='utf-8')
