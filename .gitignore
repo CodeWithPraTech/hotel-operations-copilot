@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+.ipynb_checkpoints/
+hotel-ops-dashboard/dist/data.js
+.env
+*.tar

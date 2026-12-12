@@ -1,0 +1,6 @@
+-r requirements.txt
+langchain-ollama>=1,<2
+scikit-learn>=1.5,<2
+tokenizers>=0.20,<1
+onnxruntime>=1.20,<2
+jsonschema>=4,<5
