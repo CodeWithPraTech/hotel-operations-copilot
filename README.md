@@ -201,6 +201,18 @@ The separate emerging issue queue retains low-similarity text. A limited set of 
 5. Read **Recommended follow-up**. Ask reception to check the Wi-Fi terms that guests were quoted and test access in the cited rooms. Review **Signs of improvement** and the coverage note before deciding whether to visit or contact the property.
 6. Under **Hotels to contact about Wi-Fi**, compare the three peer cases. Each card shows when negative mentions appeared, when they fell, and the counts and shares for both periods. **View peer results** opens the same issue for that property. Ask the peer manager what changed and how they verified the result.
 
+### Example peer follow-up for Wi-Fi
+
+Open the [Britannia Wi-Fi example](https://hotel-operations-observatory-july-2017.loginwithpratikpatil.chatgpt.site/?month=2017-07&hotel=185&issue=wifi) to see the matches available at the July 2017 cutoff.
+
+| Property to contact | Earlier Wi-Fi complaints | Later Wi-Fi complaints |
+|---|---|---|
+| Hilton London Metropole | May–Jul 2016 · 4 of 41 mentions (9.8%) | Aug–Oct 2016 · 1 of 42 (2.4%) |
+| Millennium Gloucester Hotel London | Aug–Oct 2016 · 3 of 46 mentions (6.5%) | Nov 2016–Jan 2017 · 0 of 46 (0.0%) |
+| Copthorne Tara Hotel London Kensington | Apr–Jun 2016 · 4 of 48 mentions (8.3%) | Jul–Sep 2016 · 1 of 47 (2.1%) |
+
+The percentages use all classified mentions in each period. Ask each manager whether the earlier complaints concerned room access, connection quality, or the price guests were quoted. Then ask what changed between the two periods, how they verified the result, and whether the same change could work at your hotel.
+
 The site serves a historical snapshot using static HTML, CSS and JavaScript. The browser reads exported Ridge scores, issue changes, and short review excerpts from `dist/data.js`. The dashboard’s follow-up text comes from a fixed playbook applied to the strongest qualifying increase. The two agent outputs belong to the separate offline quarterly notebook and its generated briefs. To see the **June agent example** alongside the dashboard, open notebook 03 and view [Shaftesbury at the June cutoff](https://hotel-operations-observatory-july-2017.loginwithpratikpatil.chatgpt.site/?month=2017-06&hotel=1246).
 
 Peer cases use the selected issue theme and only compare windows that end by the selected reporting month. Both three-month windows require at least 12 classified mentions and 40% text coverage. An earlier window must have at least three negative mentions of that theme. The later window must have fewer negative mentions and a drop of at least two percentage points in negative share. The dashboard keeps the strongest example per distinct peer hotel and displays up to three by largest drop. The review data show an observed change in feedback. The property manager can explain and verify any operational change.
